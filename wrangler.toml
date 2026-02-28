@@ -6,24 +6,25 @@ ip = "0.0.0.0"
 port = 8787
 local_protocol = "http"
 
+[env.vars]
+CUSTOM_DOMAIN = "libcuda.so"
+
 [env.dev.vars]
 MODE = "debug"
 TARGET_UPSTREAM = "https://registry-1.docker.io"
+CUSTOM_DOMAIN = "exmaple.com"
 
 [env.production]
 name = "cloudflare-docker-proxy"
-workers_dev = true
-main = "src/index.js"
-compatibility_date = "2021-12-07"
-routes = [
-  { pattern = "docker.vialink.cc", custom_domain = true },
-  { pattern = "quey.vialink.cc", custom_domain = true },
-  { pattern = "gcr.vialink.cc", custom_domain = true },
-  { pattern = "k8s-gcr.vialink.cc", custom_domain = true },
-  { pattern = "k8s.vialink.cc", custom_domain = true },
-  { pattern = "ghcr.vialink.cc", custom_domain = true },
-  { pattern = "cloudsmith.vialink.cc", custom_domain = true },
-]
+# routes = [
+#   { pattern = "docker.libcuda.so", custom_domain = true },
+#   { pattern = "quay.libcuda.so", custom_domain = true },
+#   { pattern = "gcr.libcuda.so", custom_domain = true },
+#   { pattern = "k8s-gcr.libcuda.so", custom_domain = true },
+#   { pattern = "k8s.libcuda.so", custom_domain = true },
+#   { pattern = "ghcr.libcuda.so", custom_domain = true },
+#   { pattern = "cloudsmith.libcuda.so", custom_domain = true },
+# ]
 
 [env.production.vars]
 MODE = "production"
@@ -31,7 +32,7 @@ TARGET_UPSTREAM = ""
 
 [env.staging]
 name = "cloudflare-docker-proxy-staging"
-route = { pattern = "docker-staging.vialink.cc", custom_domain = true }
+# route = { pattern = "docker-staging.libcuda.so", custom_domain = true }
 
 [env.staging.vars]
 MODE = "staging"
